@@ -1,4 +1,4 @@
-# K8sGAI - Kubernetes AI Workload Scheduler
+# K8sGAI - AI-based Hybrid Orchestrator in Edge Computing
 
 K8sGAI is a Kubernetes scheduler implementation based on the GAIKUBE paper, designed to optimize AI/ML workload scheduling in Kubernetes clusters. This project was tested on a K3s Raspberry Pi cluster with 3 nodes (1 master and two agent nodes).
 
