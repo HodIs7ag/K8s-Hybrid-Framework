@@ -1,0 +1,74 @@
+{
+    "current_context": "k3s",
+    "contexts": {
+        "minikube": {
+            "kubeconfig_path": null
+        },
+        "k3s": {
+            "kubeconfig_path": "./k3s.yaml",
+            "host": "172.17.6.23"
+        }
+    },
+    "models": [
+        {
+            "name": "yolo11n",
+            "image": "hodis7ag/yolov11:2.3",
+            "cpu": "0.5",
+            "memory": "1024Mi"
+        },
+        {
+            "name": "yolo11s",
+            "image": "hodis7ag/yolov11:2.3",
+            "cpu": "1",
+            "memory": "2048Mi"
+        },
+        {
+            "name": "yolo11m",
+            "image": "hodis7ag/yolov11:2.3",
+            "cpu": "2",
+            "memory": "4096Mi"
+        }
+    ],
+    "nodes": {
+        "k3s-agent-1": {
+            "preferred_models": {
+                "yolo11n": 2,
+                "yolo11s": 1
+            },
+            "constraints": {
+                "allowed_models": ["yolo11n", "yolo11s"],
+                "max_m_models": 1,
+                "max_total_replicas": 3
+            }
+        },
+        "k3s-agent-2": {
+            "preferred_models": {
+                "yolo11n": 1,
+                "yolo11s": 1,
+                "yolo11m": 1
+            },
+            "constraints": {
+                "allowed_models": ["yolo11n", "yolo11s", "yolo11m"],
+                "max_m_models": 2,
+                "max_total_replicas": 3
+            }
+        },
+        "k3s-master": {
+            "preferred_models": {
+                "yolo11s": 1,
+                "yolo11m": 1
+            },
+            "constraints": {
+                "allowed_models": ["yolo11s", "yolo11m"],
+                "max_m_models": 2,
+                "max_total_replicas": 2
+            }
+        }
+    },
+    "DATASET_PATH": "/Users/ma7moud/Desktop/GAI/K8sGAI/datasets",
+    "MONITORING_INTERVAL": 20,
+    "NAMESPACE": "prokube",
+    "PREFER_AGENT_NODES": false,
+    "USE_MASTER_THRESHOLD": 80,
+    "MAX_REPLICAS_PER_MODEL": 3
+}

@@ -1,0 +1,5 @@
+k3s.yaml
+.venv/
+__pycache__/
+.ultralytics/
+orchestrator.log
