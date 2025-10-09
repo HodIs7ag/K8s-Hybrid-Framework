@@ -7,6 +7,10 @@ K8sGAI is a Kubernetes scheduler implementation based on the GAIKUBE paper, desi
 ![Architecture Diagram](system-arch.png)
 
 ## Features
+- **Hybrid Orchestration Strategy** — Combines proactive AI-based forecasting with reactive orchestration.  
+- **CPU & Memory-Aware Scheduling** — Integrates both CPU and memory utilization metrics to prevent resource exhaustion and improve reliability.  
+- **TimesFM-Based Prediction** — Employs Google’s Time Series Foundation Model to forecast workload and resource usage trends.  
+
 
 ## Prerequisites
 
